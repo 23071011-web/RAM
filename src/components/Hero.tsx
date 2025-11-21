@@ -70,7 +70,7 @@ const Hero = () => {
 
       {/* Content */}
       <div
-        className={`relative z-10 text-center px-4 transition-all duration-1000 ${
+        className={`relative z-10 text-center px-4 group transition-all duration-1000 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
@@ -82,23 +82,19 @@ const Hero = () => {
         </div>
 
         <h1
-          className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold mb-6 tracking-tight transition-colors duration-500"
+          tabIndex={0}
+          className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold mb-6 tracking-tight transition-colors duration-300 text-black group-hover:text-sand-400 hover:text-sand-400 focus:text-sand-400 cursor-pointer focus:outline-none"
           style={{
-            color: "#1a1a1a",
             textShadow:
               "0 0 40px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.8)",
           }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.color = "hsl(43, 74%, 66%)")
-          }
-          onMouseLeave={(e) => (e.currentTarget.style.color = "#1a1a1a")}
         >
           Maitreya
         </h1>
 
         <div className="h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent mb-8" />
 
-        <p className="text-xl md:text-2xl lg:text-3xl text-cream/90 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
+        <p className="text-xl md:text-2xl lg:text-3xl text-black mb-12 max-w-3xl mx-auto leading-relaxed font-light">
           Where luxury meets authenticity. Three exceptional experiences, one
           premium brand.
         </p>
