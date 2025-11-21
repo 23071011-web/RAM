@@ -42,15 +42,9 @@ const GokarnaStay = () => {
 	// Experience Section Parallax logic
 	const experienceSectionRef = useRef(null);
 
-	// images used for the stacked S‑roll panels
-	const experienceImages = [exp2, exp3, exp5, exp11, exp12];
-
 	useEffect(() => {
 		// Scroll to top on mount
 		window.scrollTo(0, 0);
-
-		// Register ScrollTrigger plugin
-		gsap.registerPlugin(ScrollTrigger);
 
 		// Parallax hero background
 		const handleScroll = () => {
@@ -60,61 +54,46 @@ const GokarnaStay = () => {
 				bg.style.transform = `translateY(${scrollY * 0.25}px) scale(1.03)`;
 			}
 		};
+
 		window.addEventListener("scroll", handleScroll);
 
 		// Fade-in page content
 		setTimeout(() => setIsVisible(true), 120);
 
-		// GSAP context (parallax for other elements + stacked s-roll)
+		// Parallax images GSAP logic
 		const ctx = gsap.context(() => {
-			// keep any existing parallax for .parallax-img children (if used elsewhere)
-			gsap.utils.toArray(".parallax-img").forEach((img: any) => {
-				gsap.fromTo(img, { y: 100, opacity: 0 }, {
-					y: 0, opacity: 1, ease: "power2.out", duration: 1.2,
-					scrollTrigger: { trigger: img, start: "top 80%", toggleActions: "play none none reverse" }
-				});
-				gsap.to(img, { yPercent: -30, ease: "none", scrollTrigger: { trigger: img, scrub: true } });
-			});
-
-			// S‑roll / stacked panels
-			const expEl = experienceSectionRef.current as HTMLElement | null;
-			if (expEl) {
-				const panels: HTMLElement[] = gsap.utils.toArray(".s-stack .stack-panel") as any;
-				if (panels.length > 0) {
-					// stack panels on top of each other
-					gsap.set(panels, { yPercent: 0, force3D: true });
-					panels.forEach((p: HTMLElement, i: number) => {
-						p.style.zIndex = String(panels.length - i); // topmost first
-						(p.style as any).willChange = "transform";
-					});
-
-					// only need (panels.length - 1) * 100vh of scroll so the last panel stays visible
-					const totalScroll = (panels.length - 1) * 100; // in vh
-
-					const tl = gsap.timeline({
+			gsap.utils.toArray(".parallax-img").forEach((img: any, i: number) => {
+				gsap.fromTo(
+					img,
+					{ y: 100, opacity: 0 },
+					{
+						y: 0,
+						opacity: 1,
+						ease: "power2.out",
+						duration: 1.2,
 						scrollTrigger: {
-							trigger: expEl,
-							start: "top top",
-							end: () => `+=${totalScroll}vh`,
-							scrub: 1,
-							pin: true,
-							anticipatePin: 1,
+							trigger: img,
+							start: "top 80%",
+							toggleActions: "play none none reverse",
 						},
-					});
+					}
+				);
 
-					// move each panel up by -100% except the last one — keep final image visible
-					panels.slice(0, panels.length - 1).forEach((panel, i) => {
-						tl.to(panel, { yPercent: -100, ease: "none" }, i);
-					});
-				}
-			}
+				// stronger parallax effect
+				gsap.to(img, {
+					yPercent: -30, // changed from -20 -> -30 for more visible parallax
+					ease: "none",
+					scrollTrigger: {
+						trigger: img,
+						scrub: true,
+					},
+				});
+			});
 		}, experienceSectionRef);
 
 		return () => {
 			window.removeEventListener("scroll", handleScroll);
 			ctx.revert();
-			// clear ScrollTrigger instances created by this context
-			ScrollTrigger.getAll().forEach((st) => st.kill && st.kill());
 		};
 	}, []);
 
@@ -673,44 +652,13 @@ const GokarnaStay = () => {
 			{/* Experience Section — only this section uses a black background */}
 			<section
 				ref={experienceSectionRef}
-				className="relative overflow-hidden bg-black py-0"
-				// give the section an explicit height equal to the stacked panels' total scroll space
-				// use the last image as a fallback background so no black gap appears after the pinned timeline
-				style={{
-					height: `${experienceImages.length * 100}vh`,
-					backgroundImage: `url(${experienceImages[experienceImages.length - 1]})`,
-					backgroundSize: "cover",
-					backgroundPosition: "center",
-					backgroundRepeat: "no-repeat",
-				}}
+				className="relative overflow-hidden bg-black py-20"
 			>
-				{/* decorative */}
 				<div className="absolute inset-0 opacity-10 pointer-events-none">
 					<div className="absolute top-40 right-20 w-96 h-96 bg-gold rounded-full blur-3xl" />
 				</div>
 
-				{/* stacked panels wrapper — fill the parent section height (section now provides total scroll space) */}
-				<div
-					className="s-stack absolute inset-0 w-full"
-					style={{ height: "100%" }}
-				>
-					{experienceImages.map((src, i) => (
-						<div
-							key={i}
-							className="stack-panel absolute inset-0 w-full h-screen overflow-hidden"
-							aria-hidden={i !== 0}
-						>
-							<img
-								src={src}
-								alt={`Experience ${i + 1}`}
-								className="w-full h-full object-cover"
-							/>
-						</div>
-					))}
-				</div>
-
-				{/* content that sits above panels */}
-				<div className="container mx-auto px-6 relative z-20">
+				<div className="container mx-auto px-6 relative z-10">
 					<div className="max-w-5xl mx-auto">
 						<div className="text-center mb-12">
 							<span className="inline-block px-4 py-1 bg-yellow-500/10 text-yellow-300 rounded-full text-sm font-medium mb-4">
@@ -725,8 +673,24 @@ const GokarnaStay = () => {
 							</p>
 						</div>
 
-						{/* existing CTA paragraph + button */}
-						<div className="text-center mt-16 relative z-30">
+						{/* Full-bleed parallax images (each occupies viewport height & width) */}
+						<div className="flex flex-col">
+							{[exp2, exp3, exp5, exp11, exp12].map((src, i) => (
+								<div
+									key={i}
+									className="parallax-img relative h-screen w-screen overflow-hidden"
+									style={{ marginLeft: "50%", transform: "translateX(-50%)" }}
+								>
+									<img
+										src={src}
+										alt={`Experience ${i + 1}`}
+										className="absolute left-1/2 -translate-x-1/2 top-0 w-[100vw] h-full object-cover"
+									/>
+								</div>
+							))}
+						</div>
+
+						<div className="text-center mt-16">
 							<p className="text-lg text-white/80 leading-relaxed max-w-3xl mx-auto mb-6">
 								Handpicked amenities, curated experiences and warm hospitality set against Gokarna’s serene shores.
 								Wake up to waves, breathe under ancient trees, and feel the magic of nature unfold with every step.
