@@ -182,8 +182,6 @@ const GokarnaStay = () => {
 			tag: "Natural Breeze",
 			gallery: [
 				"/room61.jpeg", // replaced first image with public/room61.jpeg
-				nonAcRoomImage,
-				
 				"/room1.jpeg",
 				"/room2.jpeg",
 				"/room3.jpeg",
@@ -203,7 +201,7 @@ const GokarnaStay = () => {
 			tag: "Coming Soon",
 			gallery: [
 				dormImage,
-				"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80",
+				
 			],
 		},
 	];
