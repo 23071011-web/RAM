@@ -21,7 +21,8 @@ const exp4 = "/exp4.jpeg";
 const exp5 = "/exp5.jpeg";
 const exp11 = "/exp11.jpeg";
 const exp12 = "/exp12.jpeg";
-
+const exp8 = "/exp8.jpeg";
+const exp9 = "/exp9.jpeg";
 /**
  * GokarnaStay Component
  * Updated: Improved card visuals, modal detail, animations
@@ -244,8 +245,25 @@ const GokarnaStay = () => {
 
 	return (
 		<div className="min-h-screen bg-background text-[14px]">
-			<ScrollSandEffect />
-			<Navbar />
+			{/* scoped keyframes for sand glow on/off */}
+			<style>{`
+				@keyframes sandBlink {
+					0% {
+						text-shadow: 0 0 0 rgba(230,192,107,0);
+					}
+					35% {
+						text-shadow: 0 0 6px rgba(230,192,107,0.45);
+					}
+					70% {
+						text-shadow: 0 0 16px rgba(230,192,107,0.6), 0 2px 6px rgba(0,0,0,0.18);
+					}
+					100% {
+						text-shadow: 0 0 0 rgba(230,192,107,0);
+					}
+				}
+			`}</style>
+ 			<ScrollSandEffect />
+ 			<Navbar />
 
 			{/* Hero Section */}
 			<section className="relative h-[80vh] flex items-center justify-center overflow-hidden mt-16">
@@ -311,7 +329,13 @@ const GokarnaStay = () => {
 						Premium Beach Experience
 					</span>
 
-					<h1 className="text-6xl md:text-8xl font-serif font-bold text-cream mb-4 tracking-tight">
+					<h1
+						className="text-6xl md:text-8xl font-serif font-bold text-cream mb-4 tracking-tight"
+						style={{
+							WebkitTextStroke: "0.9px rgba(230,192,107,0.95)",
+							animation: "sandBlink 2.4s ease-in-out infinite",
+						}}
+					>
 						Gokarna Stay
 					</h1>
 
@@ -675,19 +699,36 @@ const GokarnaStay = () => {
 
 						{/* Full-bleed parallax images (each occupies viewport height & width) */}
 						<div className="flex flex-col">
-							{[exp2, exp3, exp5, exp11, exp12].map((src, i) => (
-								<div
-									key={i}
-									className="parallax-img relative h-screen w-screen overflow-hidden"
-									style={{ marginLeft: "50%", transform: "translateX(-50%)" }}
-								>
-									<img
-										src={src}
-										alt={`Experience ${i + 1}`}
-										className="absolute left-1/2 -translate-x-1/2 top-0 w-[100vw] h-full object-cover"
-									/>
-								</div>
-							))}
+							{[exp2, exp3, exp5, exp11, exp12, exp8, exp9].map((src, i) => {
+								const isFullFit = src === exp8 || src === exp9;
+								return (
+									<div
+										key={i}
+										className="parallax-img relative h-screen w-screen overflow-hidden"
+										style={{ marginLeft: "50%", transform: "translateX(-50%)" }}
+									>
+										{isFullFit ? (
+											// center the image and let it size naturally so border hugs the visible image
+											<div className="absolute inset-0 flex items-center justify-center p-1 bg-black box-border">
+												<img
+													src={src}
+													alt={`Experience ${i + 1}`}
+													className="max-w-full max-h-full border-2 border-yellow-400/90 shadow-lg"
+												/>
+											</div>
+										) : (
+											// full-bleed images keep previous behavior
+											<div className="absolute inset-0 p-2 box-border">
+												<img
+													src={src}
+													alt={`Experience ${i + 1}`}
+													className="w-full h-full object-cover border-4 border-yellow-400/90 shadow-lg"
+												/>
+											</div>
+										)}
+									</div>
+								);
+							})}
 						</div>
 
 						<div className="text-center mt-16">
