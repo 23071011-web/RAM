@@ -159,7 +159,7 @@ const GokarnaStay = () => {
 			tag: "Most Popular",
 			tag2: "Air Conditioned",
 			gallery: [
-				acRoomImage,
+				"/room61.jpeg", // replaced first image with public/room61.jpeg
 				"/room1.jpeg",
 				"/room2.jpeg",
 				"/room3.jpeg",
@@ -181,6 +181,7 @@ const GokarnaStay = () => {
 			],
 			tag: "Natural Breeze",
 			gallery: [
+				"/room61.jpeg", // replaced first image with public/room61.jpeg
 				nonAcRoomImage,
 				
 				"/room1.jpeg",
